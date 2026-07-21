@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth min-h-screen">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>JIHAN'S GYM | Training Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glow-stark { box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); }
+        .glow-text { text-shadow: 0 0 12px rgba(255, 255, 255, 0.3); }
+        .glass-panel {
+            background: rgba(17, 17, 17, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-strong {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .exercise-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .exercise-card:active { transform: scale(0.98); }
+        .check-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .check-btn:active { transform: scale(0.85); }
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in { animation: slideIn 0.25s ease-out forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .pop-in { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popIn {
+            from { opacity: 0; transform: translate(-50%, -40%) scale(0.95); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulseRing {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+        }
+        .strikethrough { text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.3); }
+        .confetti {
+            position: fixed; width: 8px; height: 8px; background: white;
+            border-radius: 50%; pointer-events: none; z-index: 9999;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .tab-active-indicator {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bottom-nav-item {
+            transition: all 0.2s ease;
+        }
+        .bottom-nav-item:active { transform: scale(0.92); }
+        .rest-pulse {
+            animation: restPulse 3s ease-in-out infinite;
+        }
+        @keyframes restPulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .timer-display {
+            font-variant-numeric: tabular-nums;
+        }
+        .toast {
+            animation: toastSlide 0.3s ease-out forwards, toastFade 0.3s ease-in 2.7s forwards;
+        }
+        @keyframes toastSlide {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        @keyframes toastFade {
+            to { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Jihan's Gym">
+    <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js"));}</script>
+</head>
+<body class="no-scrollbar min-h-screen flex flex-col bg-black">
+
+    <!-- Ambient background -->
+    <div class="fixed top-[-10%] left-[-10%] w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] bg-white/[0.03] rounded-full blur-[100px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] bg-white/[0.03] rounded-full blur-[100px] pointer-events-none z-0"></div>
+    <div class="fixed top-[40%] left-[50%] -translate-x-1/2 w-[60vw] h-[60vw] bg-zinc-800/[0.02] rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <nav class="sticky top-0 z-50 glass-panel-strong border-b border-white/10 px-4 md:px-6 py-3 no-select">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-oswald text-xl md:text-2xl tracking-wider text-white hover:text-zinc-300 transition-colors select-none">
+                JIHAN'S <span class="text-white glow-text">GYM</span>
+            </a>
+
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <div class="text-right border-r border-white/10 pr-2 md:pr-4 mr-1">
+                    <div id="live-time" class="font-oswald text-white text-sm md:text-lg tracking-wider font-bold leading-none timer-display">00:00 AM</div>
+                    <div id="live-date" class="text-[9px] md:text-[10px] text-zinc-400 uppercase tracking-widest mt-0.5 md:mt-1 font-semibold">Syncing...</div>
+                </div>
+                
+                <!-- Report Button -->
+                <button onclick="showWeeklyReport(false)" class="relative bg-white/10 text-white p-2 md:px-3 md:py-1.5 rounded-full border border-white/20 text-[10px] md:text-xs flex items-center gap-1.5 hover:bg-white/20 transition-all active:scale-95">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span class="hidden xs:inline uppercase tracking-wider font-medium">Report</span>
+                </button>
+
+                <!-- Timer Button -->
+                <button onclick="toggleTimerModal()" class="relative bg-white/10 text-white p-2 md:px-3 md:py-1.5 rounded-full border border-white/20 text-[10px] md:text-xs flex items-center gap-1.5 hover:bg-white/20 transition-all active:scale-95">
+                    <span id="timer-badge" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                    <span class="hidden xs:inline uppercase tracking-wider font-medium">Timer</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="relative z-10 max-w-7xl mx-auto px-4 md:px-6 pt-6 pb-4 text-center w-full no-select">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-3">
+            <i class="fa-solid fa-calendar-day text-white text-[10px]"></i>
+            <span id="current-month-badge" class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Loading...</span>
+        </div>
+        <h1 class="font-oswald text-3xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight text-white mb-2 leading-none select-none">
+            TRAINING <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-zinc-600">INTERFACE</span>
+        </h1>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-4 max-w-4xl mx-auto mt-6 text-left">
+            <div class="glass-panel p-3 md:p-4 rounded-xl border-l-2 border-white hover:border-zinc-300 transition-colors group">
+                <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-medium group-hover:text-zinc-400 transition-colors">Status Flag</span>
+                <div id="jihan-day-status" class="text-sm md:text-lg font-oswald text-white mt-0.5 truncate flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white pulse-ring"></span> Analyzing...
+                </div>
+            </div>
+            <div class="glass-panel p-3 md:p-4 rounded-xl border-l-2 border-zinc-700 hover:border-zinc-500 transition-colors">
+                <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-medium">Target Node</span>
+                <div id="metric-short-date" class="text-sm md:text-lg font-oswald text-white mt-0.5 timer-display">-- / --</div>
+            </div>
+            <div class="glass-panel p-3 md:p-4 rounded-xl border-l-2 border-zinc-700 hidden lg:block hover:border-zinc-500 transition-colors">
+                <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-medium">Weekly Load</span>
+                <div id="weekly-load" class="text-sm md:text-lg font-oswald text-white mt-0.5">0 / 5</div>
+            </div>
+            <div class="glass-panel p-3 md:p-4 rounded-xl border-l-2 border-zinc-700 hidden lg:block hover:border-zinc-500 transition-colors">
+                <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-medium">Streak</span>
+                <div id="streak-display" class="text-sm md:text-lg font-oswald text-white mt-0.5">0 Days</div>
+            </div>
+        </div>
+    </header>
+
+    <main id="program" class="relative z-10 max-w-7xl w-full mx-auto px-4 md:px-6 py-2 flex-grow pb-24 lg:pb-12">
+        <!-- Progress HUD -->
+        <div class="glass-panel p-3 md:p-4 rounded-xl border border-white/10 mb-6 no-select">
+            <div class="flex justify-between items-center mb-1.5">
+                <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Completion Tracking Stream</span>
+                <span id="completion-percentage" class="text-[10px] font-bold text-white font-oswald tracking-wider">0% ACTIVE</span>
+            </div>
+            <div class="w-full bg-zinc-900/80 h-2 rounded-full overflow-hidden border border-white/5">
+                <div id="completion-bar" class="bg-gradient-to-r from-white to-zinc-400 h-full w-0 transition-all duration-500 ease-out rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Sidebar / Day Tabs -->
+            <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-2 no-select">
+                <div class="mb-1 hidden lg:flex justify-between items-center">
+                    <h3 class="font-oswald text-base uppercase tracking-wide text-zinc-400">Calendar Nodes</h3>
+                    <button onclick="resetDay()" class="text-[10px] text-zinc-600 hover:text-zinc-400 uppercase tracking-wider transition-colors" title="Reset current day">Reset</button>
+                </div>
+
+                <div class="flex lg:flex-col gap-2 overflow-x-auto pt-1 pb-3 lg:py-0 no-scrollbar snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0" id="day-tabs-container">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Content Panel -->
+            <div class="lg:col-span-8 min-h-[380px]" id="workout-content-area">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 glass-panel-strong border-t border-white/10 px-2 py-2 safe-area-pb no-select">
+        <div class="flex justify-around items-center">
+            <button onclick="navigateDay(-1)" class="bottom-nav-item flex flex-col items-center gap-0.5 p-2 text-zinc-500 hover:text-white">
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+                <span class="text-[8px] uppercase tracking-wider">Prev</span>
+            </button>
+            <button onclick="scrollToActiveDay()" class="bottom-nav-item flex flex-col items-center gap-0.5 p-2 text-white">
+                <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center text-xs font-oswald font-bold shadow-lg shadow-white/20">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+            </button>
+            <button onclick="navigateDay(1)" class="bottom-nav-item flex flex-col items-center gap-0.5 p-2 text-zinc-500 hover:text-white">
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+                <span class="text-[8px] uppercase tracking-wider">Next</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Weekly Report Modal -->
+    <div id="weekly-report-modal" class="fixed inset-0 z-[70] hidden no-select">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeWeeklyReport()"></div>
+        <div class="absolute top-1/2 left-1/2 w-[90%] md:w-[450px] glass-panel-strong rounded-2xl p-6 md:p-8 border border-white/10 text-center pop-in shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-white to-zinc-400 flex items-center justify-center mb-5 text-2xl shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                <i class="fa-solid fa-ranking-star text-black"></i>
+            </div>
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-2">
+                <i class="fa-solid fa-clock-rotate-left text-zinc-400 text-[10px]"></i>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">System Reset</span>
+            </div>
+
+            <h3 id="report-title" class="font-oswald text-2xl md:text-3xl font-bold uppercase tracking-wide text-white mb-6">Weekly Report</h3>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-zinc-900/50 rounded-xl p-4 border border-white/5">
+                    <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-bold">Completion</span>
+                    <div id="report-score" class="font-oswald text-3xl md:text-4xl text-white mt-1">0%</div>
+                </div>
+                <div class="bg-zinc-900/50 rounded-xl p-4 border border-white/5">
+                    <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-bold">Workouts Done</span>
+                    <div id="report-days" class="font-oswald text-3xl md:text-4xl text-white mt-1">0 / 0</div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900/50 rounded-xl p-4 border border-white/5 mb-6 text-left flex justify-between items-center">
+                <span class="text-[11px] uppercase text-zinc-400 tracking-wider font-bold"><i class="fa-solid fa-check-double mr-1.5 text-zinc-500"></i>Total Exercises Logged</span>
+                <div id="report-exercises" class="font-oswald text-xl text-white">0</div>
+            </div>
+
+            <div class="bg-white/5 border-l-2 border-white p-3 rounded-r-xl mb-6 text-left">
+                <p id="report-feedback" class="text-sm text-zinc-300 font-medium">Feedback goes here.</p>
+            </div>
+
+            <button onclick="closeWeeklyReport()" class="w-full py-3.5 rounded-xl bg-white text-black font-bold uppercase text-xs tracking-wider hover:bg-zinc-200 transition-colors active:scale-[0.98]">Acknowledge & Continue</button>
+        </div>
+    </div>
+
+    <!-- Timer Modal -->
+    <div id="timer-modal" class="fixed inset-0 z-[60] hidden no-select">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleTimerModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 md:top-1/2 md:left-1/2 md:bottom-auto md:-translate-x-1/2 md:-translate-y-1/2 md:w-[400px] glass-panel-strong rounded-t-2xl md:rounded-2xl p-6 border border-white/10 pop-in">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-oswald text-xl uppercase tracking-wide">Rest Timer</h3>
+                <button onclick="toggleTimerModal()" class="text-zinc-500 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="text-center py-4">
+                <div id="timer-display" class="font-mono text-6xl md:text-7xl font-bold text-white timer-display tracking-tight">00:00</div>
+                <p id="timer-status" class="text-zinc-500 text-xs uppercase tracking-widest mt-2">Ready</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-6">
+                <button onclick="setTimer(30)" class="py-3 rounded-lg bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">30s</button>
+                <button onclick="setTimer(60)" class="py-3 rounded-lg bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">60s</button>
+                <button onclick="setTimer(90)" class="py-3 rounded-lg bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">90s</button>
+                <button onclick="setTimer(120)" class="py-3 rounded-lg bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">2m</button>
+                <button onclick="setTimer(180)" class="py-3 rounded-lg bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">3m</button>
+                <button onclick="setTimer(300)" class="py-3 rounded-lg bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">5m</button>
+            </div>
+            <div class="flex gap-2 mt-4">
+                <button onclick="toggleTimer()" id="timer-toggle-btn" class="flex-1 py-3 rounded-lg bg-white text-black font-bold uppercase text-xs tracking-wider hover:bg-zinc-200 transition-colors">Start</button>
+                <button onclick="resetTimer()" class="px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white font-bold uppercase text-xs tracking-wider hover:bg-white/10 transition-colors"><i class="fa-solid fa-rotate-left"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Modal -->
+    <div id="notes-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeNotesModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 md:top-1/2 md:left-1/2 md:bottom-auto md:-translate-x-1/2 md:-translate-y-1/2 md:w-[500px] glass-panel-strong rounded-t-2xl md:rounded-2xl p-6 border border-white/10 pop-in">
+            <div class="flex justify-between items-center mb-4 no-select">
+                <h3 class="font-oswald text-xl uppercase tracking-wide">Session Notes</h3>
+                <button onclick="closeNotesModal()" class="text-zinc-500 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <textarea id="notes-textarea" class="w-full h-32 bg-zinc-900/50 border border-white/10 rounded-xl p-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/30 resize-none" placeholder="Log your session notes, weights felt heavy, form cues, etc..."></textarea>
+            <button onclick="saveNotes()" class="w-full mt-3 py-3 rounded-lg bg-white text-black font-bold uppercase text-xs tracking-wider hover:bg-zinc-200 transition-colors no-select">Save Notes</button>
+        </div>
+    </div>
+
+    <footer class="relative z-10 border-t border-white/10 bg-cardbg/40 py-8 mt-12 text-center space-y-4 w-full mb-16 lg:mb-0 no-select">
+        <h2 class="font-oswald text-lg tracking-wider text-white">JIHAN'S GYM <span class="text-zinc-400">COMPANION</span></h2>
+        <div class="text-[10px] text-zinc-600 uppercase tracking-widest">
+            &copy; 2026 JIHAN'S GYM. Dark Minimalist Calibrated.
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATA ====================
+        const workoutData = [
+            { id: "sun", dayNumber: 1, dayName: "Sunday", focus: "Push", subFocus: "Chest, Shoulders, Triceps", type: "workout", exercises: [
+                { name: "Barbell or Dumbbell Bench Press", sets: "4", reps: "6–10" },
+                { name: "Incline Dumbbell Press", sets: "4", reps: "8–12" },
+                { name: "Seated Dumbbell Shoulder Press", sets: "3–4", reps: "8–12" },
+                { name: "Lateral Raise", sets: "3–4", reps: "10–15" },
+                { name: "Cable Triceps Pushdown", sets: "3", reps: "10–15" },
+                { name: "Overhead Triceps Extension", sets: "3", reps: "10–15" }
+            ]},
+            { id: "mon", dayNumber: 2, dayName: "Monday", focus: "Pull", subFocus: "Back, Rear Delts, Biceps", type: "workout", exercises: [
+                { name: "Lat Pulldown or Pull-up", sets: "4", reps: "6–12" },
+                { name: "Chest-Supported Row", sets: "4", reps: "8–12" },
+                { name: "Seated Cable Row or One-Arm Dumbbell Row", sets: "3–4", reps: "8–12" },
+                { name: "Rear Delt Fly or Face Pull", sets: "3–4", reps: "12–15" },
+                { name: "Barbell Curl", sets: "3", reps: "8–12" },
+                { name: "Incline Dumbbell Curl", sets: "3", reps: "10–15" }
+            ]},
+            { id: "tue", dayNumber: 3, dayName: "Tuesday", focus: "Legs", subFocus: "Quad & Hamstring Focus", type: "workout", exercises: [
+                { name: "Squat or Leg Press", sets: "4", reps: "6–10" },
+                { name: "Romanian Deadlift", sets: "4", reps: "8–12" },
+                { name: "Leg Curl or Bulgarian Split Squat", sets: "3–4", reps: "10–15" }
+            ]},
+            { id: "wed", dayNumber: 4, dayName: "Wednesday", focus: "Rest", subFocus: "Full Recovery Protocol", type: "rest", exercises: [] },
+            { id: "thu", dayNumber: 5, dayName: "Thursday", focus: "Full Upper", subFocus: "Moderate Intensity, Clean Reps", type: "workout", exercises: [
+                { name: "Incline Press or Machine Chest Press", sets: "4", reps: "8–12" },
+                { name: "Cable Fly or Dumbbell Press", sets: "3", reps: "10–15" },
+                { name: "Chest-Supported Row", sets: "3–4", reps: "8–12" },
+                { name: "Lat Pulldown", sets: "3–4", reps: "8–12" },
+                { name: "Lateral Raise", sets: "3", reps: "12–15" },
+                { name: "Rear Delt Fly", sets: "3", reps: "12–15" }
+            ]},
+            { id: "fri", dayNumber: 6, dayName: "Friday", focus: "Legs and Arms", subFocus: "Lower Body & Hypertrophy", type: "workout", exercises: [
+                { name: "Leg Press or Hack Squat", sets: "4", reps: "8–12" },
+                { name: "Romanian Deadlift", sets: "3–4", reps: "8–12" },
+                { name: "Leg Curl", sets: "3–4", reps: "10–15" },
+                { name: "Barbell Curl", sets: "4", reps: "8–12" },
+                { name: "Rope Triceps Pushdown", sets: "4", reps: "10–15" }
+            ]},
+            { id: "sat", dayNumber: 7, dayName: "Saturday", focus: "Rest", subFocus: "Full Recovery Protocol", type: "rest", exercises: [] }
+        ];
+
+        const daysMap = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+
+        // ==================== STATE ====================
+        let activeDayId = daysMap[new Date().getDay()];
+        let completedExercisesMap = {};
+        let dayNotes = {};
+        
+        // Report tracking
+        let currentWeekId = null; 
+        let lastWeekReportData = null;
+
+        // Timer vars
+        let timerInterval = null;
+        let timerSeconds = 0;
+        let timerRunning = false;
+        let timerTarget = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        // ==================== STORAGE ====================
+        // Bumped version to ensure clean data migration
+        const STORAGE_KEY = 'jihan_gym_data_v3';
+
+        // Helper to identify the start of the week (Sunday at midnight)
+        function getWeekStartIdentifier(date = new Date()) {
+            const d = new Date(date);
+            d.setHours(0, 0, 0, 0);
+            d.setDate(d.getDate() - d.getDay()); // Always shifts to the Sunday of the current week
+            return d.getTime();
+        }
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const currentSystemWeekId = getWeekStartIdentifier();
+
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    
+                    // --- WEEKLY AUTO-RESET ENGINE ---
+                    // If the stored week ID is older than the current week ID, perform a reset.
+                    if (data.weekId && data.weekId !== currentSystemWeekId) {
+                        
+                        // 1. Generate Report from the old week's data before deleting it
+                        lastWeekReportData = generateReportData(data.completed);
+                        
+                        // 2. Wipe the slate clean for the new week
+                        completedExercisesMap = {};
+                        dayNotes = {};
+                        currentWeekId = currentSystemWeekId;
+                        
+                        // 3. Show the new week popup to the user slightly after load
+                        setTimeout(() => showWeeklyReport(true), 600);
+                        
+                        // Save immediately so it doesn't trigger again
+                        saveData();
+                        
+                    } else {
+                        // Standard load
+                        completedExercisesMap = data.completed || {};
+                        dayNotes = data.notes || {};
+                        currentWeekId = data.weekId || currentSystemWeekId;
+                        lastWeekReportData = data.lastWeekReportData || null;
+                    }
+
+                    if (data.lastActiveDay && daysMap.includes(data.lastActiveDay)) {
+                        activeDayId = data.lastActiveDay;
+                    }
+                } else {
+                    currentWeekId = currentSystemWeekId;
+                }
+            } catch (e) { 
+                console.error('Load failed, resetting...', e);
+                currentWeekId = getWeekStartIdentifier();
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    completed: completedExercisesMap,
+                    notes: dayNotes,
+                    lastActiveDay: activeDayId,
+                    weekId: currentWeekId,
+                    lastWeekReportData: lastWeekReportData,
+                    savedAt: new Date().toISOString()
+                }));
+            } catch (e) { console.error('Save failed', e); }
+        }
+
+        // ==================== REPORT ENGINE ====================
+        function generateReportData(completedDataMap) {
+            let totalExercises = 0;
+            let completedExercisesCount = 0;
+            let fullDaysCompleted = 0;
+            let workoutDays = 0;
+
+            workoutData.forEach(day => {
+                if (day.type === 'workout') {
+                    workoutDays++;
+                    totalExercises += day.exercises.length;
+                    
+                    const dayCompletedArr = completedDataMap[day.id] || [];
+                    completedExercisesCount += dayCompletedArr.length;
+                    
+                    if (dayCompletedArr.length === day.exercises.length) {
+                        fullDaysCompleted++;
+                    }
+                }
+            });
+
+            const score = totalExercises > 0 ? Math.round((completedExercisesCount / totalExercises) * 100) : 0;
+            
+            return {
+                score,
+                fullDaysCompleted,
+                workoutDays,
+                completedExercisesCount,
+                totalExercises
+            };
+        }
+
+        function showWeeklyReport(isNewWeekReset = false) {
+            const modal = document.getElementById('weekly-report-modal');
+            
+            // If showing the auto-reset report, use the saved history. Otherwise, calculate real-time.
+            const reportData = (isNewWeekReset && lastWeekReportData) 
+                ? lastWeekReportData 
+                : generateReportData(completedExercisesMap);
+
+            document.getElementById('report-title').innerText = isNewWeekReset ? "LAST WEEK SUMMARY" : "CURRENT PROGRESS";
+            
+            // Populate metrics
+            document.getElementById('report-score').innerText = `${reportData.score}%`;
+            document.getElementById('report-days').innerText = `${reportData.fullDaysCompleted} / ${reportData.workoutDays}`;
+            document.getElementById('report-exercises').innerText = `${reportData.completedExercisesCount} of ${reportData.totalExercises}`;
+            
+            const scoreEl = document.getElementById('report-score');
+            
+            // Dynamic feedback
+            let feedback = "";
+            scoreEl.className = "font-oswald text-3xl md:text-4xl mt-1 ";
+            
+            if (reportData.score >= 90) {
+                feedback = "Outstanding performance! You absolute machine.";
+                scoreEl.className += "text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]";
+            } else if (reportData.score >= 70) {
+                feedback = "Solid work! Keep pushing for consistency.";
+                scoreEl.className += "text-white";
+            } else if (reportData.score >= 40) {
+                feedback = "Good effort, but plenty of room for improvement.";
+                scoreEl.className += "text-amber-400";
+            } else {
+                feedback = "Time to lock in. Let's make every rep count.";
+                scoreEl.className += "text-rose-400";
+            }
+            
+            document.getElementById('report-feedback').innerText = feedback;
+
+            // Display modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            if(isNewWeekReset) triggerConfetti(); // Celebrate completing a week!
+        }
+
+        function closeWeeklyReport() {
+            document.getElementById('weekly-report-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== DATE ENGINE ====================
+        function getComputedCalendarDate(targetDayId) {
+            const now = new Date();
+            const currentDayIndex = now.getDay(); // 0-6
+            const targetDayIndex = daysMap.indexOf(targetDayId);
+
+            // Calculate the nearest occurrence of target day
+            let offsetDelta = targetDayIndex - currentDayIndex;
+
+            // If the day already passed this week, show next week's date (unless it's today)
+            if (offsetDelta < 0) {
+                offsetDelta += 7;
+            }
+
+            const calculatedTargetDate = new Date(now);
+            calculatedTargetDate.setDate(now.getDate() + offsetDelta);
+
+            const standardMonthsShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            return {
+                monthStr: standardMonthsShort[calculatedTargetDate.getMonth()],
+                dayNumStr: String(calculatedTargetDate.getDate()).padStart(2, '0'),
+                isToday: offsetDelta === 0,
+                fullDate: calculatedTargetDate
+            };
+        }
+
+        // ==================== CLOCK ====================
+        function runClockEngine() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+
+            const timeString = `${String(hours).padStart(2, '0')}:${minutes} ${ampm}`;
+            const daysArr = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const monthsArr = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+            document.getElementById('live-time').innerText = timeString;
+            document.getElementById('live-date').innerText = `${daysArr[now.getDay()].substring(0, 3)}, ${monthsArr[now.getMonth()].substring(0, 3)} ${now.getDate()}`;
+            document.getElementById('current-month-badge').innerText = `${monthsArr[now.getMonth()]} ${now.getFullYear()}`;
+            document.getElementById('metric-short-date').innerText = `${String(now.getMonth() + 1).padStart(2, '0')} / ${String(now.getDate()).padStart(2, '0')}`;
+            document.getElementById('jihan-day-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white pulse-ring"></span> Active: ${daysArr[now.getDay()]}`;
+
+            // Update weekly load
+            const weekWorkouts = workoutData.filter(d => d.type === 'workout').length;
+            let completedThisWeek = 0;
+            workoutData.forEach(d => {
+                if (d.type === 'workout' && completedExercisesMap[d.id] && completedExercisesMap[d.id].length === d.exercises.length) {
+                    completedThisWeek++;
+                }
+            });
+            document.getElementById('weekly-load').innerText = `${completedThisWeek} / ${weekWorkouts}`;
+
+            // Calculate streak
+            document.getElementById('streak-display').innerText = `${calculateStreak()} Days`;
+        }
+
+        function calculateStreak() {
+            let streak = 0;
+            const today = new Date().getDay();
+            // Check backwards from today
+            for (let i = 0; i < 7; i++) {
+                const checkDayIndex = (today - i + 7) % 7;
+                const checkDayId = daysMap[checkDayIndex];
+                const dayData = workoutData.find(d => d.id === checkDayId);
+                if (dayData && dayData.type === 'workout') {
+                    const completed = completedExercisesMap[checkDayId] || [];
+                    if (completed.length === dayData.exercises.length) {
+                        streak++;
+                    } else if (i > 0) {
+                        break; // Streak broken
+                    }
+                }
+            }
+            return streak;
+        }
+
+        // ==================== TABS ====================
+        function renderTabs() {
+            const container = document.getElementById('day-tabs-container');
+            container.innerHTML = '';
+
+            workoutData.forEach((day, index) => {
+                const isActive = day.id === activeDayId;
+                const isRest = day.type === 'rest';
+                const calData = getComputedCalendarDate(day.id);
+                const isCompleted = day.type === 'workout' && 
+                    completedExercisesMap[day.id] && 
+                    completedExercisesMap[day.id].length === day.exercises.length;
+
+                let tabClasses = `flex-shrink-0 snap-center w-[155px] lg:w-full p-3 rounded-xl text-left border transition-all duration-200 cursor-pointer flex justify-between items-center `;
+
+                if (isActive) {
+                    tabClasses += isRest 
+                        ? `bg-zinc-800 border-zinc-400 text-white scale-[1.02] shadow-lg shadow-zinc-900/50`
+                        : `bg-white border-white text-black scale-[1.02] font-semibold glow-stark`;
+                } else {
+                    tabClasses += isRest 
+                        ? `bg-cardbg/40 border-zinc-900/40 text-zinc-600 opacity-60 hover:opacity-80`
+                        : `bg-cardbg/90 border-white/5 text-zinc-300 hover:bg-zinc-900/80 hover:border-white/10`;
+                }
+
+                const completionDot = isCompleted && !isActive 
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]"></span>` 
+                    : '';
+
+                container.innerHTML += `
+                    <div class="${tabClasses} ${isActive ? 'slide-in' : ''}" onclick="setActiveDay('${day.id}')" id="tab-node-${day.id}" style="animation-delay: ${index * 0.05}s">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex flex-col items-center justify-center p-1.5 rounded-lg text-center font-oswald border tracking-tighter min-w-[40px] ${isActive && !isRest ? 'bg-black text-white border-white/20' : 'bg-black/30 text-zinc-400 border-white/5'}">
+                                <span class="text-[8px] uppercase leading-none font-medium">${calData.monthStr}</span>
+                                <span class="text-sm font-bold leading-none mt-0.5">${calData.dayNumStr}</span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1">
+                                    <span class="font-oswald text-[8px] uppercase tracking-wider ${isActive && !isRest ? 'text-zinc-700' : 'text-zinc-500'}">D0${day.dayNumber}</span>
+                                    ${calData.isToday ? `<span class="text-[7px] font-bold tracking-widest ${isActive ? 'bg-black text-white' : 'bg-white text-black'} px-1.5 py-0.5 rounded-sm">LIVE</span>` : ''}
+                                    ${completionDot}
+                                </div>
+                                <h4 class="font-oswald text-sm tracking-wide uppercase leading-tight truncate">${day.dayName}</h4>
+                                <p class="text-[10px] ${isActive && !isRest ? 'text-black font-bold' : 'text-zinc-400'} truncate max-w-[90px]">${day.focus}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            setTimeout(() => {
+                const activeTabEl = document.getElementById(`tab-node-${activeDayId}`);
+                if(activeTabEl && window.innerWidth < 1024) {
+                    activeTabEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }, 100);
+        }
+
+        // ==================== COMPLETION METRICS ====================
+        function calculateCompletionMetrics() {
+            const currentDayObj = workoutData.find(d => d.id === activeDayId);
+            if (!currentDayObj || currentDayObj.type === 'rest') {
+                document.getElementById('completion-percentage').innerText = "REST PIPELINE ACTIVE";
+                document.getElementById('completion-bar').style.width = "100%";
+                document.getElementById('completion-bar').className = "bg-gradient-to-r from-zinc-600 to-zinc-400 h-full transition-all duration-500 ease-out rounded-full";
+                return;
+            }
+
+            const totalExercises = currentDayObj.exercises.length;
+            if (totalExercises === 0) return;
+
+            if (!completedExercisesMap[activeDayId]) {
+                completedExercisesMap[activeDayId] = [];
+            }
+
+            const completedCount = completedExercisesMap[activeDayId].length;
+            const percentValue = Math.round((completedCount / totalExercises) * 100);
+
+            document.getElementById('completion-percentage').innerText = `${percentValue}% STEPS REGISTERED`;
+            document.getElementById('completion-bar').style.width = `${percentValue}%`;
+
+            if (percentValue === 100) {
+                document.getElementById('completion-bar').className = "bg-gradient-to-r from-emerald-400 to-emerald-300 h-full transition-all duration-500 ease-out rounded-full shadow-[0_0_10px_rgba(52,211,153,0.3)]";
+                document.getElementById('completion-percentage').innerText = "100% COMPLETE";
+                document.getElementById('completion-percentage').classList.add('text-emerald-400');
+            } else {
+                document.getElementById('completion-bar').className = "bg-gradient-to-r from-white to-zinc-400 h-full transition-all duration-500 ease-out rounded-full";
+                document.getElementById('completion-percentage').classList.remove('text-emerald-400');
+            }
+        }
+
+        // ==================== CONTENT RENDERING ====================
+        function renderActiveContent() {
+            const contentArea = document.getElementById('workout-content-area');
+            const day = workoutData.find(d => d.id === activeDayId);
+            if (!day) return;
+
+            contentArea.style.opacity = 0;
+            contentArea.style.transform = "translateY(6px)";
+            contentArea.style.transition = "all 0.2s ease-out";
+
+            setTimeout(() => {
+                if (day.type === 'rest') {
+                    renderRestDay(contentArea, day);
+                } else {
+                    renderWorkoutDay(contentArea, day);
+                }
+
+                contentArea.style.opacity = 1;
+                contentArea.style.transform = "translateY(0)";
+                calculateCompletionMetrics();
+                saveData();
+            }, 120);
+        }
+
+        function renderRestDay(contentArea, day) {
+            const recoveryTips = [
+                "Prioritize 7-9 hours of sleep for optimal muscle protein synthesis.",
+                "Hydrate with electrolytes. Aim for 3-4 liters of water today.",
+                "Light stretching or a 20-minute walk can improve blood flow.",
+                "Focus on high-protein meals to support recovery."
+            ];
+            const randomTip = recoveryTips[Math.floor(Math.random() * recoveryTips.length)];
+
+            contentArea.innerHTML = `
+                <div class="glass-panel rounded-xl p-6 md:p-10 text-center border border-white/10 flex flex-col items-center justify-center min-h-[380px] fade-in no-select">
+                    <div class="w-16 h-16 rounded-full bg-zinc-900 flex items-center justify-center border border-white/10 mb-5 text-white text-2xl shadow-inner rest-pulse">
+                        <i class="fa-solid fa-battery-full"></i>
+                    </div>
+                    <h2 class="font-oswald text-2xl md:text-3xl font-bold uppercase tracking-wide text-white mb-2">${day.dayName}: Recovery</h2>
+                    <p class="text-zinc-400 text-xs max-w-sm mx-auto leading-relaxed mb-6">
+                        ${day.subFocus}. System processing structural restoration arrays.
+                    </p>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4 max-w-sm w-full text-left">
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-lightbulb text-zinc-500 text-xs mt-0.5"></i>
+                            <div>
+                                <span class="text-[10px] uppercase text-zinc-500 tracking-wider font-bold block mb-1">Recovery Tip</span>
+                                <p class="text-zinc-300 text-xs leading-relaxed">${randomTip}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-2">
+                        <button onclick="openNotesModal()" class="bg-white/5 border border-white/10 text-white px-4 py-2 rounded-lg text-[10px] font-bold tracking-wider uppercase hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-note-sticky mr-1"></i> Notes
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderWorkoutDay(contentArea, day) {
+            if (!completedExercisesMap[day.id]) {
+                completedExercisesMap[day.id] = [];
+            }
+            const hasNotes = dayNotes[day.id] && dayNotes[day.id].trim().length > 0;
+
+            let exerciseRows = '';
+            day.exercises.forEach((ex, idx) => {
+                const isChecked = completedExercisesMap[day.id].includes(idx);
+                const cardOpacityClass = isChecked ? 'opacity-40' : 'opacity-100';
+                const checkBtnBgClass = isChecked ? 'bg-white border-white text-black shadow-[0_0_10px_rgba(255,255,255,0.4)]' : 'text-transparent border-white/20 hover:border-white/40';
+                const textDecoration = isChecked ? 'strikethrough text-zinc-500' : 'text-white';
+
+                exerciseRows += `
+                    <div class="exercise-card flex items-center justify-between p-3.5 md:p-4 rounded-xl bg-cardbg/60 border border-white/5 hover:border-white/10 transition-all duration-200 gap-3 ${cardOpacityClass} ${isChecked ? 'bg-zinc-900/30' : ''} no-select">
+                        <div class="flex items-center gap-3 min-w-0 flex-1" onclick="toggleExerciseComplete(this.nextElementSibling, ${idx})">
+                            <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex-shrink-0 flex items-center justify-center font-oswald text-xs font-bold ${isChecked ? 'text-zinc-600' : 'text-zinc-400'}">
+                                ${idx + 1}
+                            </div>
+                            <div class="min-w-0 flex-1 cursor-pointer">
+                                <h4 class="font-medium text-sm truncate pr-1 ${textDecoration}">${ex.name}</h4>
+                                <div class="flex items-center gap-3 mt-1 text-[11px] text-zinc-400 font-oswald">
+                                    <span>SETS <strong class="text-white ml-0.5">${ex.sets}</strong></span>
+                                    <span class="text-zinc-700">|</span>
+                                    <span>REPS <strong class="text-white font-bold ml-0.5">${ex.reps}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleExerciseComplete(this, ${idx})" class="check-btn w-8 h-8 rounded-lg border flex shrink-0 items-center justify-center text-xs transition-all duration-200 ${checkBtnBgClass}">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            contentArea.innerHTML = `
+                <div class="space-y-4 fade-in">
+                    <div class="glass-panel p-4 md:p-5 rounded-xl border border-white/10 flex justify-between items-center gap-4 no-select">
+                        <div class="min-w-0">
+                            <span class="text-[9px] text-zinc-400 uppercase tracking-widest font-bold block">${day.subFocus}</span>
+                            <h2 class="font-oswald text-2xl md:text-3xl font-bold uppercase tracking-tight text-white mt-0.5 truncate">${day.dayName}: ${day.focus}</h2>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openNotesModal()" class="${hasNotes ? 'bg-white text-black' : 'bg-white/5 text-white'} border border-white/10 p-2.5 rounded-lg text-xs font-bold tracking-wider uppercase hover:bg-white hover:text-black transition-all duration-200 active:scale-95" title="Session notes">
+                                <i class="fa-solid fa-note-sticky"></i>
+                            </button>
+                            <button onclick="shareProgram()" class="bg-white/5 border border-white/10 text-white p-2.5 rounded-lg text-xs font-bold tracking-wider uppercase hover:bg-white hover:text-black transition-all duration-200 active:scale-95">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        ${exerciseRows}
+                    </div>
+
+                    ${completedExercisesMap[day.id].length === day.exercises.length ? `
+                    <div class="glass-panel p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-center fade-in no-select">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-2 text-emerald-400">
+                            <i class="fa-solid fa-trophy text-lg"></i>
+                        </div>
+                        <h3 class="font-oswald text-lg uppercase tracking-wide text-white">Session Complete</h3>
+                        <p class="text-zinc-400 text-xs mt-1">All exercises logged. Great work.</p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // ==================== INTERACTIONS ====================
+        function setActiveDay(dayId) {
+            activeDayId = dayId;
+            renderTabs();
+            renderActiveContent();
+            saveData();
+        }
+
+        function navigateDay(direction) {
+            const currentIndex = daysMap.indexOf(activeDayId);
+            const newIndex = (currentIndex + direction + 7) % 7;
+            setActiveDay(daysMap[newIndex]);
+        }
+
+        function scrollToActiveDay() {
+            const activeTab = document.getElementById(`tab-node-${activeDayId}`);
+            if (activeTab) {
+                activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        function toggleExerciseComplete(btn, index) {
+            if (!completedExercisesMap[activeDayId]) {
+                completedExercisesMap[activeDayId] = [];
+            }
+
+            const arrayIndex = completedExercisesMap[activeDayId].indexOf(index);
+            const exerciseCard = btn.closest('.exercise-card');
+            const titleEl = exerciseCard.querySelector('h4');
+            const numberEl = exerciseCard.querySelector('.font-oswald');
+
+            if (arrayIndex > -1) {
+                completedExercisesMap[activeDayId].splice(arrayIndex, 1);
+                btn.className = "check-btn w-8 h-8 rounded-lg border flex shrink-0 items-center justify-center text-xs text-transparent border-white/20 hover:border-white/40 transition-all duration-200";
+                exerciseCard.classList.remove('opacity-40', 'bg-zinc-900/30');
+                exerciseCard.classList.add('opacity-100');
+                titleEl.classList.remove('strikethrough', 'text-zinc-500');
+                titleEl.classList.add('text-white');
+                numberEl.classList.remove('text-zinc-600');
+                numberEl.classList.add('text-zinc-400');
+            } else {
+                completedExercisesMap[activeDayId].push(index);
+                btn.className = "check-btn w-8 h-8 rounded-lg border flex shrink-0 items-center justify-center text-xs bg-white border-white text-black shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all duration-200";
+                exerciseCard.classList.remove('opacity-100');
+                exerciseCard.classList.add('opacity-40', 'bg-zinc-900/30');
+                titleEl.classList.add('strikethrough', 'text-zinc-500');
+                titleEl.classList.remove('text-white');
+                numberEl.classList.add('text-zinc-600');
+                numberEl.classList.remove('text-zinc-400');
+
+                // Check if all complete
+                const day = workoutData.find(d => d.id === activeDayId);
+                if (completedExercisesMap[activeDayId].length === day.exercises.length) {
+                    triggerConfetti();
+                    showToast('Session Complete! Great work.');
+                }
+            }
+
+            calculateCompletionMetrics();
+            saveData();
+
+            // Update tab completion dot
+            renderTabs();
+        }
+
+        function resetDay() {
+            const day = workoutData.find(d => d.id === activeDayId);
+            if (day && day.type === 'workout') {
+                if (confirm('Reset all progress for this day?')) {
+                    completedExercisesMap[activeDayId] = [];
+                    renderActiveContent();
+                    renderTabs();
+                    showToast('Day reset successfully');
+                }
+            }
+        }
+
+        // ==================== NOTES ====================
+        function openNotesModal() {
+            const modal = document.getElementById('notes-modal');
+            const textarea = document.getElementById('notes-textarea');
+            textarea.value = dayNotes[activeDayId] || '';
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => textarea.focus(), 100);
+        }
+
+        function closeNotesModal() {
+            document.getElementById('notes-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function saveNotes() {
+            const textarea = document.getElementById('notes-textarea');
+            dayNotes[activeDayId] = textarea.value.trim();
+            saveData();
+            closeNotesModal();
+            renderActiveContent(); // Refresh to show note indicator
+            showToast('Notes saved');
+        }
+
+        // ==================== TIMER ====================
+        function toggleTimerModal() {
+            const modal = document.getElementById('timer-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function setTimer(seconds) {
+            timerTarget = seconds;
+            timerSeconds = seconds;
+            timerRunning = false;
+            updateTimerDisplay();
+            document.getElementById('timer-toggle-btn').innerText = 'Start';
+            document.getElementById('timer-status').innerText = 'Ready';
+            document.getElementById('timer-badge').className = 'w-2 h-2 rounded-full bg-zinc-500';
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.innerText = 'Resume';
+                document.getElementById('timer-status').innerText = 'Paused';
+                document.getElementById('timer-badge').className = 'w-2 h-2 rounded-full bg-amber-400';
+            } else {
+                if (timerSeconds <= 0) return;
+                timerRunning = true;
+                btn.innerText = 'Pause';
+                document.getElementById('timer-status').innerText = 'Running...';
+                document.getElementById('timer-badge').className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-ring';
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.innerText = 'Start';
+                        document.getElementById('timer-status').innerText = 'Complete!';
+                        document.getElementById('timer-badge').className = 'w-2 h-2 rounded-full bg-white';
+                        showToast('Timer complete!');
+                        // Vibrate if supported
+                        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = timerTarget;
+            updateTimerDisplay();
+            document.getElementById('timer-toggle-btn').innerText = 'Start';
+            document.getElementById('timer-status').innerText = 'Ready';
+            document.getElementById('timer-badge').className = 'w-2 h-2 rounded-full bg-zinc-500';
+        }
+
+        // ==================== SHARE ====================
+        async function shareProgram() {
+            const day = workoutData.find(d => d.id === activeDayId);
+            if (!day || day.type === 'rest') return;
+
+            const completed = completedExercisesMap[activeDayId] || [];
+            let text = `💪 ${day.dayName} - ${day.focus}\n\n`;
+            day.exercises.forEach((ex, idx) => {
+                const done = completed.includes(idx) ? '✅' : '⬜';
+                text += `${done} ${ex.name} - ${ex.sets} sets x ${ex.reps} reps\n`;
+            });
+            text += `\nProgress: ${completed.length}/${day.exercises.length} exercises`;
+
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Workout copied to clipboard!');
+            } catch (e) {
+                showToast('Unable to copy');
+            }
+        }
+
+        // ==================== TOASTS ====================
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast glass-panel-strong px-4 py-3 rounded-xl border border-white/10 text-white text-xs font-medium shadow-lg mb-2';
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ==================== CONFETTI ====================
+        function triggerConfetti() {
+            const colors = ['#ffffff', '#a1a1aa', '#34d399', '#fbbf24'];
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 6 + 4 + 'px';
+                confetti.style.height = Math.random() * 6 + 4 + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(confetti);
+
+                const duration = Math.random() * 2 + 1.5;
+                const drift = (Math.random() - 0.5) * 200;
+
+                confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) translateX(${drift}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => confetti.remove();
+            }
+        }
+
+        // ==================== SWIPE GESTURES ====================
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const diff = touchStartX - touchEndX;
+            const threshold = 80;
+            if (Math.abs(diff) > threshold) {
+                if (diff > 0) {
+                    navigateDay(1); // Swipe left -> next day
+                } else {
+                    navigateDay(-1); // Swipe right -> prev day
+                }
+            }
+        }
+
+        // ==================== KEYBOARD NAV ====================
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.key === 'ArrowLeft') navigateDay(-1);
+            if (e.key === 'ArrowRight') navigateDay(1);
+        });
+
+        // ==================== INIT ====================
+        function initializeApp() {
+            loadData();
+            runClockEngine();
+            setInterval(runClockEngine, 1000);
+            renderTabs();
+            renderActiveContent();
+
+            // Default timer
+            setTimer(90);
+        }
+
+        window.addEventListener('DOMContentLoaded', initializeApp);
+
+        // Save on page hide
+        window.addEventListener('pagehide', saveData);
+        window.addEventListener('beforeunload', saveData);
+    </script>
+</body>
+</html>
